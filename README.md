@@ -87,7 +87,7 @@ Active subscription tier
 Remaining meeting room hours/credits
 Automatically deduct credits or calculate the total price (duration * room.hourly_rate) before confirming a booking!
 -Export to Calendar (.ics file) or CSV: Add a button on a confirmed booking to "Add to Calendar" by generating a downloadable .ics file in a Django view,
-
+-register form (without serializer)
 
 
 

@@ -10,11 +10,11 @@
 <div class="row justify-content-center mt-5">
     <div class="col-md-5">
         <div class="card p-4 bg-white">
-            <h2 class="text-center mb-4 fw-bold text-primary">Create account</h2>
+            <h2 class="text-center" style="color: #404664;">Create account</h2>
             <form action="" method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <input type="submit" value="Submit">
+        <input type="submit" value="Submit" class="btn" style="background-color: #404664; color: #FFFFFF !important; width: 100%;">
     </form>
            
         </div>

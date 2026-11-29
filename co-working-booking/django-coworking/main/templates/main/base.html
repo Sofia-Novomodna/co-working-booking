@@ -37,14 +37,14 @@ dialog:modal {
             <div>
                 {% if user.is_authenticated %}
                     <span class="text-light me-3">Welcome, <strong>{{ user.username }}</strong></span>
-                    <a href="{% url 'mybookings' %}" class="btn btn-outline-light btn-sm">My Bookings</a>
+                    <a href="{% url 'profile' %}" class="btn btn-outline-light btn-sm">My Profile</a>
                     <form action="{% url 'logout' %}" method="post" class="d-inline">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
                     </form>
                 {% else %}
                     <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm me-2">Login</a>
-                    <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Register</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-sm" style="background-color: #da7b08; border-color: #da7b08;">Register</a>
                 {% endif %}
             </div>
         </div>

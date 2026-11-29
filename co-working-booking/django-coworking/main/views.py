@@ -6,7 +6,7 @@ from .serializers import UserRegistrationSerializer
 
 from django.utils import timezone
 from datetime import datetime
-from .models import Room, Booking
+from .models import Room, Booking, UserProfile
 
 # Create your views here.
 from django.shortcuts import render, redirect
@@ -112,9 +112,9 @@ class TableView(tables.SingleTableView):
         
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-class MyBookingsView(LoginRequiredMixin, tables.SingleTableView):
+class ProfileView(LoginRequiredMixin, tables.SingleTableView):
     table_class = BookingTable
-    template_name = "main/my_bookings.html"
+    template_name = "main/profile.html"
     paginate_by = 5
 
     def get_queryset(self):
@@ -122,6 +122,11 @@ class MyBookingsView(LoginRequiredMixin, tables.SingleTableView):
             Booking.objects.select_related("booked_by")
             .filter(booked_by=self.request.user)
         )
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        profile, _ = UserProfile.objects.get_or_create(user=self.request.user)
+        context["profile"] = profile
+        return context
 
 
 
