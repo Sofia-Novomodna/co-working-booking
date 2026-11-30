@@ -10,7 +10,7 @@ from .models import Room, Booking, UserProfile
 
 # Create your views here.
 from django.shortcuts import render, redirect
-from .forms import RegistrationForm, BookingForm
+from .forms import RegistrationForm, BookingForm, PassForm
 
 
 def register_view(request):
@@ -30,6 +30,11 @@ def register_view(request):
 @login_required
 def dashboard_view(request):
     return render(request, 'main/dashboard.html')
+
+@login_required
+def paying_methods_view(request):
+    method = request.GET.get("payment_method", "card")
+    return render(request, 'main/paying_methods.html')
 
 def home_view(request):
     return render(request, 'main/home.html')
@@ -82,6 +87,19 @@ def booking_view(request):
 
     return render(request, "main/booking.html", {"form": form})
 
+
+@login_required
+def pass_view(request):
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    if request.method == "POST":
+        form = PassForm(request.POST, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+    else:
+        form = PassForm(instance=profile)
+
+    return render(request, 'main/pass.html', {'form': form})
 
 
 

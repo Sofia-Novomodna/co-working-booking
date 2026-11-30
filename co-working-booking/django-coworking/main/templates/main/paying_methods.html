@@ -1,0 +1,26 @@
+{% if method == "blik" %}
+    <div class="mb-3">
+        <label class="form-label">6-digit BLIK Code</label>
+        <input type="text" name="blik_code" maxlength="6" pattern="\d{6}"
+               placeholder="123456" class="form-control" required>
+    </div>
+{% else %}
+    <div class="mb-3">
+        <label class="form-label">Cardholder Name</label>
+        <input type="text" name="card_name" placeholder="Jan Kowalski" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Card Number</label>
+        <input type="text" name="card_number" maxlength="19" placeholder="0000 0000 0000 0000" class="form-control" required>
+    </div>
+    <div class="row mb-3">
+        <div class="col-6">
+            <label class="form-label">Expiry Date</label>
+            <input type="text" name="card_expiry" maxlength="5" placeholder="MM/YY" class="form-control" required>
+        </div>
+        <div class="col-6">
+            <label class="form-label">CVV</label>
+            <input type="password" name="card_cvv" maxlength="3" placeholder="123" class="form-control" required>
+        </div>
+    </div>
+{% endif %}

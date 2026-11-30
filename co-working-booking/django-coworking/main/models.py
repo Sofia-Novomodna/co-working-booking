@@ -109,7 +109,8 @@ class UserProfile(models.Model):
         return None
 
     def __str__(self):
-        return f"{self.user.username} - {self.get_pass_type_display()}"
+        username = self.user.username if self.user else "No User"
+        return f"{username} - {self.get_pass_type_display()}"
 
 
 @receiver(post_save, sender=settings.AUTH_USER_MODEL)

@@ -1,0 +1,34 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Buy Pass - Djastra{% endblock %}
+
+{% block content %}
+<style>
+        body {background-image: url(https://www.arteil.com.au/uploads/2022/06/coworking-colour-palette-blog-1.jpg);}
+</style>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4 bg-white">
+        <h2 class="text-center" style="color: #404664;">Buy Pass</h2>
+        <select name="make"
+            hx-get="/paying_methods"
+            hx-target="#paying_methods"
+            hx-indicator="#paying_methods-indicator">
+        <option value="card">Debith card</option>
+        <option value="blik">Blik</option>
+        </select>
+        <span id="models-indicator" class="htmx-indicator">Loading...</span>
+        <div id="paying_methods">
+            {% include 'main/paying_methods.html' with method='card' %}
+        </div>
+        <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Submit" class="btn" style="background-color: #404664; color: #FFFFFF !important; width: 100%;">
+        </form>
+           
+        </div>
+    </div>
+</div>
+{% endblock %} 

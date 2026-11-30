@@ -2,7 +2,7 @@
 from django import forms
  
 # import GeeksModel from models.py
-from .models import User, Booking
+from .models import User, Booking, UserProfile
  
 # create a ModelForm
 class RegistrationForm(forms.ModelForm):
@@ -57,3 +57,15 @@ class BookingForm(forms.ModelForm):
         return cleaned_data
 
 
+from django.utils import timezone
+
+class PassForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ["pass_type",]
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+        profile.pass_started_at = timezone.now()
+        if commit:
+            profile.save()  # UserProfile.save() will automatically compute pass_expires_at
+        return profile
