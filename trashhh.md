@@ -1,3 +1,28 @@
+
+from webpush import send_user_notification
+from webpush import send_group_notification
+def broadcast_announcement_view(request):
+    payload = {"head": "Welcome!", 
+    "body": "Hello World", 
+    "icon": "https://i.imgur.com/dRDxiCQ.png", 
+    "url": "https://www.example.com"}
+    send_group_notification(group_name="coworking_users", payload=payload, ttl=1000)
+    return redirect('home')
+
+def home_view(request):
+    webpush = {"group": "coworking_users"} 
+    context = {
+        "webpush": webpush,
+        # ... your other context data like bookings ...
+    }
+    return render(request, 'main/home.html', context)
+
+
+
+
+
+
+
 def register_view(request):
     errors = {}
     if request.method == 'POST':

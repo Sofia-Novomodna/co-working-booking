@@ -1,4 +1,5 @@
 {% extends 'main/base.html' %}
+{% load webpush_notifications %}
 
 {% block title %}Co-working Home page{% endblock %}
 
@@ -16,6 +17,14 @@
 <div class="row justify-content-center">
   <div class="col-md-10">
         <div class="card p-4 bg-white">
+{% webpush_button with_class="btn btn-outline-info" %}
+<form action="{% url 'notification' %}" method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-warning fw-semibold shadow-sm text-dark" style="background-color: #da7b08; border-color: #da7b08; color: #FFFFFF !important; width: 100%;">
+        Send Announcement Notification
+    </button>
+</form>
+
             <h1>Your Flexible Workspace, Built for Focus and Growth</h1>
             <h5>High-speed fiber internet, soundproof private offices, and vibrant collaborative zones in the heart of the city. Book a desk for a day or move your whole team in tomorrow.</h5>
             <div class="text-center my-4">

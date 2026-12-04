@@ -39,9 +39,16 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'main.apps.MainConfig',
     'django_tables2',
+    'webpush',
     #'rest_framework.authtoken',
     #'rest_framework'
 ]
+
+WEBPUSH_SETTINGS = {
+    "VAPID_PUBLIC_KEY": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKWWmkoLojctSO0YbI7eDtc5IN6k2yknKab2IP6NtTqZf0hRJXAupwU5Aqtvrk9jsOz/dsq2osg2kQheqg+MuhQ==",
+    "VAPID_PRIVATE_KEY":"MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgJXCKWF/x7UAzxmwt0S+ncfVjwc6bSsMy3vviez2mbzihRANCAAQpZaaSguiNy1I7Rhsjt4O1zkg3qTbKScppvYg/o21Opl/SFElcC6nBTkCq2+uT2Ow7P92yraiyDaRCF6qD4y6F",
+    "VAPID_ADMIN_EMAIL": "sofia.novomodna@gmail.com"
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

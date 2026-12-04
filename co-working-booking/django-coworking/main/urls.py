@@ -1,6 +1,6 @@
 from django.urls import path
 #from django.contrib.auth.views import LoginView, LogoutView
-from .views import register_view, dashboard_view, home_view, booking_view, map_view, tab1, tab2, tab3, pass_view, paying_methods_view,  TableView, ProfileView
+from .views import register_view, dashboard_view, home_view, booking_view, map_view, tab1, tab2, tab3, pass_view, paying_methods_view, create_announcement, TableView, ProfileView
 
 
 
@@ -17,4 +17,5 @@ urlpatterns = [
     path('profile/', ProfileView.as_view(), name='profile'),
     path('pass/', pass_view, name='pass'),
     path('paying_methods/', paying_methods_view, name='paying_methods'),
+    path('notification/', create_announcement, name='notification'),
 ]

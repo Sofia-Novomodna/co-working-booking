@@ -36,8 +36,21 @@ def paying_methods_view(request):
     method = request.GET.get("payment_method", "card")
     return render(request, 'main/paying_methods.html')
 
+from django.shortcuts import render, redirect
+from webpush import send_group_notification
+
+def create_announcement(request):
+    if request.method == "POST":
+        payload = {"head": "Welcome!", "body": "Hello World"}
+        send_group_notification(group_name="co_working_clients", payload=payload, ttl=1000)
+
+        return redirect('home')
+        
+    return render(request, 'home.html')
+
 def home_view(request):
-    return render(request, 'main/home.html')
+    webpush = {"group": "co_working_clients" } # The group_name should be the name you would define.
+    return render(request, 'main/home.html',  {"webpush":webpush})
 
 def map_view(request):
     return render(request, 'main/map.html')
